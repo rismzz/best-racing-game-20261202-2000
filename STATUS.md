@@ -74,17 +74,59 @@ copied game code).
 
 ## Repo
 - URL: https://github.com/rismzz/best-racing-game-20261202-2000
-- Code commit: `TBD` (the game + entry program; this STATUS.md is
-  committed on top of it — the submitted commit is the final HEAD,
-  which the main agent reads from the repo at submit time)
+- Code commit: `4813790a77782f0d5b81268b1684453ca4524e16` (the game + entry
+  program; this STATUS.md is committed on top of it — the submitted
+  commit is the final HEAD, which the main agent reads from the repo
+  at submit time)
 - About verified via `gh repo view`: PUBLIC, homepage
-  https://make.fun/bounty/best-racing-game-20261202-2000, topic makefun.
+  https://make.fun/bounty/best-racing-game-20261202-2000, topic makefun,
+  created 2026-12-02T20:55:49Z (after opening 2026-12-02T20:00:00Z),
+  HEAD = remote HEAD.
 
 ## Competition facts
 - Prize: $100 total (1st $20, top 50 paid). max_per_day: 10 submissions.
 - Entries close: 2026-12-03T20:00:00Z (= 4 Des 2026 03:00 WIB).
 - Blind round 1 cutoff: 2026-12-03T02:00:00Z (= 3 Des 2026 09:00 WIB).
-- Bundle location: `TBD`
-- Kit check: `TBD`
+
+## Bundle + kit check (builder, 2 Des ~21:00 WIB)
+- Bundle v1: `~/workspace/makefun/bundles/best-racing-game-20261202-2000-v1.tar.gz`
+  (11,588,979 bytes, sha256 `42fceb009a3d66739215ffec07edf634c6db060dde074acbb5c8f8250e467c31`)
+  from a FRESH kit (downloaded 2 Des ~20:56 WIB), 5 muse-app sessions
+  (builder 4547297e + parent 268a11e7 + 22d957ed + 8f3220a8 + e2b54529),
+  `--parent-session` 87f320fc, `--system-prompt`
+  `~/workspace/system/system_prompt.md` (uploaded), `--prompt-file`
+  bounty-watch-prompt.txt (origin scheduled), `--harness muse-app
+  --provider meta --model muse-spark-1.3 --effort default --mcp none`.
+- Kit check with bundle v1 (`node cli/makefun.mjs check --repo . --transcripts
+  bundle-v1.tar.gz`): **13 passed, 1 failed, 6 skipped, 5 checked at submission.**
+  Pass: competition_open, snapshot (24 files, 355,471 bytes),
+  license_osi MIT, entrypoint node22, transcripts_present (5 sessions),
+  transcripts_recorded, thinking_wellformed (416 messages),
+  thinking_in_window (401 timestamps), thinking_reproduces **84.9%**
+  (1490/1755 authored, 33 copied), thinking_turns (138),
+  thinking_revised (render.js from 5 messages, main.ts from 2),
+  **transcripts_run_record PASS** (scheduled prompt, system prompt
+  uploaded, instruction files collected, no MCP), thinking_own_work
+  (0 lines from other entries/downloads). Skip: prerequisites,
+  strategy_note, committed_secret, thinking_committed (entry not signed
+  — see below), thinking_on_task, thinking_fresh (GitHub repo, no beacon).
+- **FAIL — thinking_priced only** (0 usage rows attached): the shared
+  `~/workspace/makefun/muse-usage.jsonl` is stale (newest row
+  2026-11-19) and names none of the 5 sessions' agent_ids. A subagent's
+  usage rows are written only when its run completes, so the MAIN AGENT
+  must re-bundle after this turn ends: run the SELECT from the kit's
+  bundle --help with these agent_ids —
+  `22d957ed-19c2-48d4-9d94-74ebc1eb6245`, `268a11e7-d610-4892-9bde-cd2d2a0d4270`,
+  `4547297e-a486-437a-aed8-316731c85a33` (builder, this session),
+  `8f3220a8-744a-4c2f-9e0a-b392b1894ff1`,
+  `e2b54529-28e2-4841-91ca-694d80f5a0f6` — write rows to a file unchanged,
+  re-bundle with `--muse-usage <file>` (same flags as v1), re-check,
+  then submit. Nothing needs rebuilding.
+- CATATAN UNTUK AGEN UTAMA SAAT SUBMIT: hadiah bounty ini di-escrow
+  on-chain, jadi submit HARUS menandatangani entry message dengan
+  wallet akun (`submit --keypair` / signer yang tersimpan) — kalau
+  tidak, thinking_committed gagal di sisi site. Jangan submit tanpa
+  tanda tangan. Blind round 1 cutoff 2026-12-03T02:00:00Z (3 Des 09:00
+  WIB) — re-bundle + submit sebelum itu.
 
 ## SIAP SUBMIT — menunggu agen utama
